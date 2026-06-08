@@ -19,7 +19,8 @@ const DiamondCrystalScene = dynamic(
 export function DiamondCrystal() {
   return (
     <div
-      className="relative mx-auto aspect-[4/3] w-full max-w-[520px] overflow-visible sm:max-w-[600px]"
+      className="relative mx-auto w-full max-w-[520px] overflow-visible sm:max-w-[580px]"
+      style={{ height: "680px" }}
       aria-hidden
     >
       {/* Soft purple aura */}

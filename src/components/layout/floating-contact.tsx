@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 function ZaloIcon({ className }: { className?: string }) {
   return (
@@ -39,48 +38,26 @@ const contacts = [
 ];
 
 export function FloatingContact() {
-  const [expanded, setExpanded] = useState(false);
-
   return (
     <div className="fixed bottom-6 right-6 z-[60] flex flex-col items-end gap-3">
-      <AnimatePresence>
-        {expanded &&
-          contacts.map((item, i) => (
-            <motion.a
-              key={item.name}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 12, scale: 0.8 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.8 }}
-              transition={{ delay: i * 0.05 }}
-              className={`group flex items-center gap-2 rounded-full ${item.bg} ${item.hover} pl-4 pr-5 py-3 text-white shadow-lg transition-colors`}
-              aria-label={item.label}
-            >
-              <item.icon className="size-5" />
-              <span className="text-sm font-semibold">{item.label}</span>
-            </motion.a>
-          ))}
-      </AnimatePresence>
-
-      <motion.button
-        type="button"
-        onClick={() => setExpanded(!expanded)}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="flex size-14 items-center justify-center rounded-full bg-[#111] text-white shadow-[0_8px_32px_#11111140] ring-4 ring-white/80"
-        aria-label={expanded ? "Đóng liên hệ" : "Liên hệ hỗ trợ"}
-        aria-expanded={expanded}
-      >
-        {expanded ? (
-          <span className="text-xl leading-none">×</span>
-        ) : (
-          <svg className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-        )}
-      </motion.button>
+      {contacts.map((item, i) => (
+        <motion.a
+          key={item.name}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: i * 0.12, type: "spring", stiffness: 260, damping: 20 }}
+          whileHover={{ scale: 1.06, x: -4 }}
+          whileTap={{ scale: 0.95 }}
+          className={`group flex items-center gap-2 rounded-full ${item.bg} ${item.hover} pl-4 pr-5 py-3 text-white shadow-lg transition-colors`}
+          aria-label={item.label}
+        >
+          <item.icon className="size-5" />
+          <span className="text-sm font-semibold">{item.label}</span>
+        </motion.a>
+      ))}
     </div>
   );
 }

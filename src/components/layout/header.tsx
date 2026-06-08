@@ -40,7 +40,7 @@ export function Header() {
             >
               <button
                 className={cn(
-                  "rounded-lg px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                  "rounded-lg px-4 py-2.5 text-base font-semibold text-muted-foreground transition-colors hover:text-foreground",
                   categoriesOpen && "text-foreground bg-muted/60"
                 )}
               >
@@ -77,7 +77,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="rounded-lg px-4 py-2.5 text-base font-semibold text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
               </Link>
@@ -98,16 +98,16 @@ export function Header() {
             </Link>
           </Button>
 
-          <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex text-muted-foreground">
+          <Button variant="ghost" size="default" asChild className="hidden sm:inline-flex text-base font-semibold text-muted-foreground">
             <Link href="/dang-nhap">Đăng nhập</Link>
           </Button>
 
           <Button
-            size="sm"
+            size="default"
             asChild
-            className="hidden sm:inline-flex h-9 px-4 font-semibold shadow-[0_2px_12px_oklch(0_0_0/10%)]"
+            className="hidden sm:inline-flex h-10 px-6 text-base font-bold shadow-[0_2px_12px_oklch(0_0_0/10%)]"
           >
-            <Link href="/dang-ky">Bắt đầu</Link>
+            <Link href="/dang-ky">Đăng ký</Link>
           </Button>
 
           <Button

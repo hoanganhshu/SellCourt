@@ -21,7 +21,7 @@ export function HeroFeatured() {
     : null;
 
   return (
-    <section className="relative min-h-[92vh] overflow-hidden bg-[#f3f0fa]">
+    <section className="relative min-h-[92vh] overflow-visible bg-[#f3f0fa]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_65%_35%,#c4b5fd55_0%,transparent_60%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_20%_80%,#ddd6fe44_0%,transparent_55%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000005_1px,transparent_1px),linear-gradient(to_bottom,#00000005_1px,transparent_1px)] bg-[size:64px_64px]" />
@@ -131,7 +131,7 @@ export function HeroFeatured() {
             </Reveal>
           </div>
 
-          <div className="relative order-1 flex items-center justify-center lg:order-2">
+          <div className="relative order-1 flex items-center justify-center overflow-visible lg:order-2">
             <DiamondCrystal />
           </div>
         </div>

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { BlurFade } from "@/components/motion/blur-fade";
-import { MarqueeCourseCard } from "@/components/courses/marquee-course-card";
 import { categories } from "@/lib/data/categories";
 import { getCoursesByCategory } from "@/lib/data/courses";
 import { cn } from "@/lib/utils";
@@ -34,33 +33,7 @@ const fallbackAccent = {
   pill: "bg-violet-50 text-violet-700",
 };
 
-function CategoryMarquee({
-  courses,
-  reverse = false,
-  duration = 50,
-}: {
-  courses: ReturnType<typeof getCoursesByCategory>;
-  reverse?: boolean;
-  duration?: number;
-}) {
-  const doubled = [...courses, ...courses, ...courses];
 
-  return (
-    <div className="group/marquee relative -mx-2 overflow-hidden py-1">
-      <div
-        className={cn(
-          "flex gap-4 px-2",
-          reverse ? "animate-marquee-reverse" : "animate-marquee"
-        )}
-        style={{ animationDuration: `${duration}s`, width: "max-content" }}
-      >
-        {doubled.map((course, i) => (
-          <MarqueeCourseCard key={`${course.id}-${i}`} course={course} />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function CourseListsByCategory() {
   return (
@@ -83,71 +56,45 @@ export function CourseListsByCategory() {
           </div>
         </BlurFade>
 
-        <div className="mt-16 space-y-12">
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {showcaseCategories.map((category, index) => {
             const categoryCourses = getCoursesByCategory(category.slug);
             if (categoryCourses.length === 0) return null;
 
             const accent = accents[category.slug] ?? fallbackAccent;
-            const row1 = categoryCourses.filter((_, i) => i % 2 === 0);
-            const row2 = categoryCourses.filter((_, i) => i % 2 === 1);
-            const safeRow1 = row1.length > 0 ? row1 : categoryCourses;
-            const safeRow2 = row2.length > 0 ? row2 : categoryCourses;
 
             return (
               <BlurFade key={category.id} delay={index * 0.05}>
-                <div className="group/card relative overflow-hidden rounded-[2rem] border border-black/[0.07] bg-white py-8 shadow-[0_10px_50px_#11111110] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_70px_#7c5cff20] md:py-10">
-                  {/* Top accent bar */}
-                  <div className={cn("absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r", accent.bar)} />
-
-                  {/* Big watermark index */}
-                  <span className="pointer-events-none absolute -right-2 top-2 select-none text-[7rem] font-bold leading-none text-black/[0.03] md:text-[9rem]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <div className="container relative mb-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-4">
-                      <div
-                        className={cn(
-                          "flex size-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg",
-                          accent.tile
-                        )}
-                      >
-                        <category.icon className="size-8" strokeWidth={1.75} />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-3">
-                          <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                            {category.name}
-                          </h3>
-                          <span className={cn("rounded-full px-2.5 py-1 text-xs font-bold", accent.pill)}>
-                            {category.courseCount}+ khóa
-                          </span>
-                        </div>
-                        <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-                          {category.description}
-                        </p>
-                      </div>
-                    </div>
-                    <Link
-                      href={`/danh-muc/${category.slug}`}
+                <Link
+                  href={`/danh-muc/${category.slug}`}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/[0.05] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className={cn("absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r opacity-50 transition-opacity group-hover:opacity-100", accent.bar)} />
+                  <div className="flex items-start justify-between">
+                    <div
                       className={cn(
-                        "inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all hover:gap-2.5",
-                        "border-black/10 hover:border-transparent hover:bg-[#111] hover:text-white"
+                        "flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md",
+                        accent.tile
                       )}
                     >
-                      Xem tất cả
-                      <ArrowUpRight className="size-4" />
-                    </Link>
+                      <category.icon className="size-7" strokeWidth={1.75} />
+                    </div>
+                    <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider", accent.pill)}>
+                      {category.courseCount}+ khóa
+                    </span>
                   </div>
-
-                  <div className="relative space-y-3">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent" />
-                    <CategoryMarquee courses={safeRow1} duration={45 + index * 5} />
-                    <CategoryMarquee courses={safeRow2} reverse duration={55 + index * 5} />
+                  <h3 className="mt-5 text-xl font-bold tracking-tight">
+                    {category.name}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                    {category.description}
+                  </p>
+                  <div className="mt-auto pt-6">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors group-hover:text-violet-600">
+                      Khám phá ngay <ArrowUpRight className="size-4" />
+                    </span>
                   </div>
-                </div>
+                </Link>
               </BlurFade>
             );
           })}
